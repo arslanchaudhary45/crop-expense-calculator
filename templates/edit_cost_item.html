@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Edit cost item #{{ record.id }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Edit Cost item #{{ record.id }}</h2>
+  <form method="post" action="{{ url_for('edit_cost_item', record_id=record.id) }}">
+    <div class="form-row">
+      <div class="field">
+        <label for="calculation_id">Calculation</label>
+        <select id="calculation_id" name="calculation_id">
+          {% for opt in calculations %}
+          <option value="{{ opt.id }}" {{ 'selected' if opt.id == record.calculation_id else '' }}>{{ opt.crop }} (#{{ opt.id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="seeds" {% if record.category == 'seeds' %}selected{% endif %}>seeds</option>
+          <option value="fertilizer" {% if record.category == 'fertilizer' %}selected{% endif %}>fertilizer</option>
+          <option value="labor" {% if record.category == 'labor' %}selected{% endif %}>labor</option>
+          <option value="irrigation" {% if record.category == 'irrigation' %}selected{% endif %}>irrigation</option>
+          <option value="machinery" {% if record.category == 'machinery' %}selected{% endif %}>machinery</option>
+          <option value="other" {% if record.category == 'other' %}selected{% endif %}>other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" value="{{ record.description or '' }}" required>
+      </div>
+      <div class="field">
+        <label for="amount">Amount (PKR)</label>
+        <input type="number" id="amount" name="amount" step="any" min="0" value="{{ record.amount }}">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="submit">Save changes</button>
+      <a class="btn secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

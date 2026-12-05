@@ -1,0 +1,45 @@
+{
+  "calculations": [
+    {
+      "id": 1,
+      "crop": "Wheat (demo)",
+      "season": "rabi",
+      "area_acres": 5.0,
+      "created": "2026-11-01"
+    }
+  ],
+  "cost_items": [
+    {
+      "id": 1,
+      "calculation_id": 1,
+      "category": "seeds",
+      "description": "Galaxy seed 50kg (demo)",
+      "amount": 25000.0,
+      "created": "2026-11-01"
+    },
+    {
+      "id": 2,
+      "calculation_id": 1,
+      "category": "fertilizer",
+      "description": "DAP 2 bags (demo)",
+      "amount": 24000.0,
+      "created": "2026-11-01"
+    },
+    {
+      "id": 3,
+      "calculation_id": 1,
+      "category": "labor",
+      "description": "Sowing labour (demo)",
+      "amount": 15000.0,
+      "created": "2026-11-01"
+    },
+    {
+      "id": 4,
+      "calculation_id": 1,
+      "category": "irrigation",
+      "description": "Canal water charges (demo)",
+      "amount": 8000.0,
+      "created": "2026-11-01"
+    }
+  ]
+}

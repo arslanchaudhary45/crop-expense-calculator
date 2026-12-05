@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Calculation #{{ calc.id }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ calc.crop }} &mdash; {{ calc.season }} ({{ calc.area_acres }} acres)</h2>
+  <p>Calculation #{{ calc.id }} &middot; created {{ calc.created }}</p>
+  <div class="stats">
+    <div class="stat"><div class="label">Total cost (PKR)</div><div class="value">{{ summary.total }}</div></div>
+    <div class="stat"><div class="label">Cost / acre (PKR)</div><div class="value">{{ summary.per_acre }}</div></div>
+    <div class="stat"><div class="label">Cost items</div><div class="value">{{ summary.items }}</div></div>
+  </div>
+  {% if summary.by_category %}
+  <table>
+    <thead><tr><th>Category</th><th>Amount (PKR)</th></tr></thead>
+    <tbody>
+      {% for category, amount in summary.by_category.items() %}
+      <tr><td>{{ category }}</td><td class="num">{{ amount }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No cost items yet — add some from the dashboard.</p>
+  {% endif %}
+  <div class="btn-row" style="margin-top: 12px;">
+    <a class="btn secondary" href="{{ url_for('index') }}">Back to dashboard</a>
+  </div>
+</div>
+{% endblock %}
